@@ -1022,13 +1022,13 @@ views.tonight = () => {
   ${S.user && inSeason() ? (() => { const n = seasonList(S.mine, hsYear()).length; return `<a class="ch-strip hs-strip" href="#/season" data-key="season">${icon('pumpkin')}<span><b>Your Halloween ${hsYear()}</b> ${n ? `${n} movie${n === 1 ? '' : 's'} this season` : 'log what you watch this season'}</span>${icon('right')}</a>`; })() : ''}
   ${spooky.length >= 6 ? shelf('Halloween classics', 'October favorites, from family-friendly fun to the movies that made the holiday scary.', spooky, '') : ''}
   ${newOnStreaming.length ? shelf('From your queue, now streaming', `Just arrived on ${S.profile.services.length ? 'your services' : 'a streaming service'} in the last few weeks.`, newOnStreaming.map((x) => x.m), '', '', (m) => newOnStreaming.find((x) => x.m.id === m.id)?.sub) : ''}
+  ${shelf('Trending this week', 'The horror movies people are watching and talking about right now.', hot, firstRun)}
   ${vsTonightHTML()}
   ${!S.user ? '' : forYou.length >= 4 ? shelf('Picked for you', 'Based on everything in your Body Count and how you rated it.', forYou.map((x) => x.m), '', '', (m) => recs.by.get(String(m.id))?.why)
     : recs && recs.n < MIN_FOR_PICKS ? `<section class="shelf" data-key="picked for you"><div class="shelf-head"><div><h2>Picked for you</h2><p class="muted">Mark ${MIN_FOR_PICKS - recs.n} more movie${MIN_FOR_PICKS - recs.n === 1 ? '' : 's'} you've seen and rate them with skulls, and this shelf fills in with picks for your taste.</p></div><div class="shelf-nav"><a class="btn small" href="#/checklist">${icon('skull')}Check off ones you've seen</a></div></div></section>` : ''}
   ${fPicks.length >= 2 ? shelf('Your friends liked these', 'Rated well by your friends, and you haven\'t seen them yet.', fPicks.map((x) => x.m), '', '', (m) => fPicks.find((x) => x.m.id === m.id)?.sub) : ''}
   ${anchor ? shelf(`Because you loved ${esc(anchor.m.t)}`, 'People who liked it also liked these.', anchor.list, '') : ''}
   ${tvWatching.length ? shelf('Keep watching', 'Series you\'re in the middle of. Tick off seasons on each one as you finish them.', tvWatching, '', '', (m) => seriesProgress(m, status(m.id))) : ''}
-  ${shelf('Trending this week', 'The horror movies people are watching and talking about right now.', hot, firstRun)}
   ${tvTop.length ? shelf(S.profile.services.length ? 'Horror series on your services' : 'Horror series', 'The horror shows people are watching. Every season you finish adds 1 to your Body Count.', tvTop, '') : ''}
   ${tvNew.length >= 4 ? shelf('New on TV', 'New horror series and new seasons from the last few months.', tvNew, '') : ''}
   ${shelf(S.profile.services.length ? 'Crowd favorites on your services' : 'Crowd favorites', 'Widely seen and well liked. Easy to get a group on board.', crowd, S.profile.services.length ? 'Nothing from this shelf is on your services right now.' : firstRun)}
